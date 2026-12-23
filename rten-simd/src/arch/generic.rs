@@ -492,9 +492,9 @@ macro_rules! impl_narrow {
             type Output = $to;
 
             fn narrow_saturate(self, lo: $from, hi: $from) -> $to {
-                let mid = lo.0.len() / 2;
+                let mid = lo.0.len();
                 let xs = array::from_fn(|i| {
-                    let x = if i < mid { lo.0[i] } else { hi.0[i] };
+                    let x = if i < mid { lo.0[i] } else { hi.0[i - mid] };
                     x.narrow_saturate()
                 });
                 $to(xs)
